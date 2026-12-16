@@ -87,9 +87,11 @@
     "fast-xml-parser": "^5.7.1",
     "fast-xml-builder": "^1.1.7",
     "minimatch@3": "^3.1.5",
-    "minimatch@5": "^5.1.8",
-    "minimatch@9": "^9.0.7",
-    "minimatch@10": "^10.2.3",
+    "minimatch@10": "^11.0.10",
+    "minimatch@11": "^11.0.10",
+    "glob": "^14.0.6",
+    "semver@6": "^6.3.2",
+    "semver@7": "^7.8.6",
     "micromatch": {
       "picomatch": "^2.3.2"
     },
