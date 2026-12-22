@@ -198,18 +198,22 @@ project.npmrc.addConfig('ignore-scripts', 'true');
 // both fail to resolve them (verified against 3.0.1 / 9.1.1).
 project.addDeps('@actions/core@^2.0.3', '@actions/github@^8.0.1');
 
-// Force patched versions of transitive deps whose parents pin below the fix:
-// @aws-sdk/core exact-pins fast-xml-parser 4.4.1, @aws-cdk/cdk-assets-lib
-// exact-pins minimatch 10.0.1, and micromatch/anymatch/jest-util cap
-// picomatch at ^2.3.1. The picomatch overrides are scoped so the
-// picomatch@4 copy used for stack selection is left alone.
+// Force patched versions of transitive deps whose parents declare a range
+// that allows a vulnerable version. Each entry is a floor with a cap below
+// the next major. The picomatch overrides are scoped so the picomatch@4 copy
+// used for stack selection is left alone.
 projenProject.package.file.addOverride('overrides', {
   'fast-xml-parser': '^5.7.1',
   'fast-xml-builder': '^1.1.7',
   'minimatch@3': '^3.1.5',
-  'minimatch@5': '^5.1.8',
-  'minimatch@9': '^9.0.7',
-  'minimatch@10': '^10.2.3',
+  // No patched release exists on the minimatch 10 line or on the glob 10
+  // and 13 lines. Their consumers (jest and test-exclude, dev only) call
+  // only the API that minimatch 11 and glob 14 keep.
+  'minimatch@10': '^11.0.10',
+  'minimatch@11': '^11.0.10',
+  glob: '^14.0.6',
+  'semver@6': '^6.3.2',
+  'semver@7': '^7.8.6',
   micromatch: { picomatch: '^2.3.2' },
   anymatch: { picomatch: '^2.3.2' },
   'jest-util': { picomatch: '^2.3.2' },
