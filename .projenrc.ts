@@ -206,12 +206,12 @@ projenProject.package.file.addOverride('overrides', {
   'fast-xml-parser': '^5.7.1',
   'fast-xml-builder': '^1.1.7',
   'minimatch@3': '^3.1.5',
-  // No patched release exists on the minimatch 10 line or on the glob 10
-  // and 13 lines. Their consumers (jest and test-exclude, dev only) call
-  // only the API that minimatch 11 and glob 14 keep.
-  'minimatch@10': '^11.0.10',
-  'minimatch@11': '^11.0.10',
-  glob: '^14.0.6',
+  // No patched release exists on the minimatch 10 line or on the glob 10,
+  // 13, and 14 lines. Their consumers (jest and test-exclude, dev only) call
+  // only the API that minimatch 11 and glob 15 keep.
+  'minimatch@10': '^11.0.25',
+  'minimatch@11': '^11.0.25',
+  glob: '^15.0.14',
   'semver@6': '^6.3.2',
   'semver@7': '^7.8.6',
   micromatch: { picomatch: '^2.3.2' },
