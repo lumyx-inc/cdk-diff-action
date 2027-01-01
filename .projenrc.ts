@@ -258,6 +258,13 @@ project.tasks.addTask('gh-release', {
   exec: 'ts-node projenrc/release-version.ts',
 });
 
+// projen pins an older release of this action than Dependabot proposes.
+// Without this override, the next `npx projen` discards the Dependabot bump.
+project.github?.actions.set(
+  'peter-evans/create-pull-request',
+  'peter-evans/create-pull-request@v8.1.5',
+);
+
 // setup merge queue
 const buildWorkflow = project.github?.tryFindWorkflow('build');
 buildWorkflow?.on({
