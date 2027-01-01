@@ -60,7 +60,7 @@
     "@actions/core": "^2.0.3",
     "@actions/github": "^8.0.1",
     "@aws-cdk/cloud-assembly-api": "^3.2.0",
-    "@aws-cdk/cloud-assembly-schema": "^55.7.0",
+    "@aws-cdk/cloud-assembly-schema": "^56.3.0",
     "@aws-cdk/cloudformation-diff": "^2.188.0",
     "@aws-cdk/toolkit-lib": "^1.49.0",
     "@aws-sdk/client-cloudformation": "^3.1197.0",
